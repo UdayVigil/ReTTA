@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Data (large — do not commit)
+files2_tea/data/
+ReTTA_exe/datasets/
+tea/logs/
+
+# Checkpoints / model weights
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+files2_tea/ckpt/
+files2_tea/tea_base/ckpt/
+tea/ckpt/
+tea/save/
+
+# Logs and outputs
+logs/
+logs_retta/
+ReTTA_exe/outputs/
+files2_tea/visualizations/
+files2_tea/tea_base/save/
+files2_tea/tea_base/pic/
+maco/outputs/
+*.log
+*.out
+
+# Nested git repos (treat as plain directories, not submodules)
+tea/.git/
+files2_tea/tea_base/.git/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code internal
+.claude/
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.gz
+
+# Misc
+files2_tea/backup/
