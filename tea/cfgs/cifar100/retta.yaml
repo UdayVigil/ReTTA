@@ -1,0 +1,45 @@
+SAVE_DIR: /u/student/2021/cs21resch15002/ReTTA/logs_retta/cifar100
+DATA_DIR: /u/student/2021/cs21resch15002/ReTTA/ReTTA_exe/datasets
+
+MODEL:
+  ADAPTATION: retta
+  ARCH: resnet50_bn
+  CKPT: /u/student/2021/cs21resch15002/ReTTA/checkpoints/resnet50_cifar100.pth
+  EPISODIC: False
+  ADA_PARAM:
+    - bn
+
+CORRUPTION:
+  DATASET: cifar100
+  NUM_CLASSES: 100
+  IMG_SIZE: 32
+  SEVERITY:
+    - 5
+    - 4
+    - 3
+    - 2
+    - 1
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+
+OPTIM:
+  BATCH_SIZE: 64
+  METHOD: sgd
+  LR: 0.005
+  MOMENTUM: 0.9
+  STEPS: 1
+  LAMBDA2: 1.0
