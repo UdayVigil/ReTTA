@@ -1,0 +1,6 @@
+dataset,method,paper_mean_accuracy_pct,our_best_mean_accuracy_pct,our_n_corruptions,delta_pct_points,our_method_variant,our_log
+cifar10c,source,73.45,0.0,0,-73.45,,
+cifar10c,norm,85.63,0.0,0,-85.63,,
+cifar10c,tent,86.75,0.0,0,-86.75,,
+cifar10c,tea,87.88,83.683,15,-4.197,full_tea,paper_results/modal_results/logs/sweep_budget10_full_tea_260426-055351.log
+cifar10c,hf_ws_tta,87.88,82.237,75,-5.643,hf_ws_tta,paper_results/modal_results/logs/hf_ws_tta_260426-041139.log

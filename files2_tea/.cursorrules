@@ -1,0 +1,58 @@
+# .cursorrules — HF-WS-TTA project context for Cursor
+
+## What this project is
+NeurIPS paper: HF-WS-TTA (High-Frequency Wavelet-Structured Test-Time Adaptation).
+Extends TEA (CVPR 2024). Base code: core/adazoo/energy.py. Our method: core/adazoo/hf_ws_tta.py.
+
+## Architecture
+- EnergyModel: wraps any classifier, adds energy() and forward() returning (energy, logits, probs)
+- HF_ASGLD: warm-start SGLD on wavelet HF subbands with confidence-gated noise
+- forward_and_adapt: validity gate then CD update on BN params only
+- HF_WS_TTA: main module with burn-in counter, episodic reset, get_stats()
+
+## Critical invariants — NEVER violate
+1. c_LL (Yl from DWTForward) is ALWAYS detached and never part of any gradient graph
+2. deltas are initialised to zeros — warm start means x̃⁰ = x_test exactly
+3. Only BN weight+bias get requires_grad=True (configured in core/param.py)
+4. CD update: loss_tta = energy_real - energy_fake, only θ_norm gets gradient
+5. Validity gate: skip optimizer.step() unless C_final >= C0 AND S_final >= S_star
+6. Burn-in: first M=64 samples → no_grad forward only, counter increments
+
+## Wavelet library
+Use pytorch_wavelets (NOT pywt for GPU tensors):
+    from pytorch_wavelets import DWTForward, DWTInverse
+    dwt  = DWTForward(J=L, wave='haar', mode='reflect')   # J = number of levels
+    idwt = DWTInverse(wave='haar', mode='reflect')
+    Yl, Yh = dwt(x)   # Yl: (B,C,H',W'), Yh: list[L] of (B,C,3,H_l,W_l)
+    x_rec = idwt((Yl, Yh))
+
+## LCS computation (batch-safe)
+    W     = fc.weight.detach()             # (K, d)
+    W_y   = W[y_hat]                       # (B, d)
+    f_bar = torch.einsum('kd,bd->bk', W, W_y)  # (B, K)
+    lcs   = F.cosine_similarity(logits, f_bar, dim=-1)  # (B,)
+
+## Hyperparameter defaults
+M=64, L=3, K=20, alpha=0.01, r=0.5, beta=0.1, gamma=1.0, C0=0.7, S_star=0.9, eta=0.001
+
+## Config system (YACS)
+New keys added to config.py under _C.EBM:
+    BURNIN, DWT_LEVELS, SGLD_LR, PERTUB_BUDGET, BASE_NOISE,
+    LCS_WEIGHT, CONF_THRESH, COS_THRESH, WAVE,
+    USE_WAVELET, USE_GATE, FIXED_NOISE
+
+## Running experiments
+    python orchestrator.py                      # run all overnight
+    python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml   # single run
+    python sweep.py --cfg ... --param EBM.STEPS --values 1 5 10 20 50 --out results/sweep.csv
+
+## Result CSVs format
+    dataset, corruption_type, severity, method, accuracy, mce, wall_time_s
+
+## Libraries available
+torch, torchvision, pytorch_wavelets, robustbench, numpy, pandas, PIL
+
+## Files NOT to modify
+core/adazoo/energy.py   — TEA baseline, kept pristine for fair comparison
+core/eval.py            — evaluation loop used by all methods
+core/param.py           — BN parameter collection

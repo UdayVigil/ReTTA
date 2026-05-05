@@ -1,0 +1,6 @@
+canonical_method,method,mean_accuracy_pct,mce_pct,clean_accuracy,n_corruptions,log
+source,source,50.2,71.0,0.94,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_source_260425-225454.log
+norm,norm,82.2,29.0,0.95,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_norm_260425-225524.log
+tent,tent,82.2,29.0,0.95,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tent_260425-225559.log
+tea,tea_fast,82.4,29.0,0.95,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_fast_260425-232108.log
+hf_ws_tta,hf_ws_tta_fast,82.0,30.0,0.95,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_hf_ws_tta_fast_260425-232934.log

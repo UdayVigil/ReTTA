@@ -1,0 +1,9 @@
+{
+  "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+  "n_examples": 2000,
+  "device": "cpu",
+  "pretrained_clean_acc_pct": 94.25,
+  "adaptation": "hf_ws_tta",
+  "hf_after_reset_only_clean_acc_pct": 94.7,
+  "hf_reset_and_num_seen_zero_if_adapt_false_clean_acc_pct": 94.7
+}

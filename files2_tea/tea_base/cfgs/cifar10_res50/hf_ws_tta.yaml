@@ -1,0 +1,67 @@
+# CIFAR-10-C | ResNet50-BN
+# TEA paper hyperparams (Table 6): Step=1, LR=0.001, BS=200, Adam, SGLD_Step=20, SGLD_LR=0.1, SGLD_Std=0.01
+# Our best ablation: SGLD_Step=30, SGLD_LR=0.5, USE_FREQ_SWITCH=False, USE_GATE=False, LCS_WEIGHT=0.0, PERTUB_BUDGET=1e6
+SAVE_DIR: ./save/cifar10_res50/hf_ws_tta
+MODEL:
+  ADAPTATION: hf_ws_tta
+  ARCH: ResNet50_BN
+  ADA_PARAM:
+    - bn
+  EPISODIC: False
+
+CORRUPTION:
+  DATASET: cifar10
+  NUM_CLASSES: 10
+  IMG_SIZE: 32
+  NUM_CHANNEL: 3
+  NUM_EX: 10000
+  SEVERITY:
+    - 5
+    - 4
+    - 3
+    - 2
+    - 1
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+
+OPTIM:
+  BATCH_SIZE: 200
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 0.001
+  WD: 0.0
+
+EBM:
+  BURNIN: 64
+  DWT_LEVELS: 3
+  STEPS: 30
+  SGLD_LR: 0.5
+  SGLD_STD: 0.01
+  PERTUB_BUDGET: 1000000.0
+  BASE_NOISE: 0.1
+  LCS_WEIGHT: 0.0
+  CONF_THRESH: 0.7
+  COS_THRESH: 0.9
+  WAVE: haar
+  USE_WAVELET: True
+  USE_GATE: False
+  FIXED_NOISE: False
+  UNCOND: uncond
+  BUFFER_SIZE: 0
+  REINIT_FREQ: 0.05
+  USE_FREQ_SWITCH: False

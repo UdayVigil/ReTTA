@@ -1,0 +1,6 @@
+dataset,method,paper_mean_accuracy_pct,source
+cifar10c,source,0.0,fill_from_paper_table
+cifar10c,norm,0.0,fill_from_paper_table
+cifar10c,tent,0.0,fill_from_paper_table
+cifar10c,tea,0.0,fill_from_paper_table
+cifar10c,hf_ws_tta,0.0,your_target_or_na

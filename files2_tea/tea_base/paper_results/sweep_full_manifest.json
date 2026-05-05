@@ -1,0 +1,46 @@
+{
+  "runs": [
+    {
+      "method": "tea",
+      "cfg": "cfgs/cifar10/energy.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "30", "EBM.SGLD_LR", "0.005", "EBM.PERTUB_BUDGET", "0.4", "EBM.BASE_NOISE", "0.05", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "EBM.SGLD_LR", "0.01", "EBM.PERTUB_BUDGET", "0.5", "EBM.CONF_THRESH", "0.65", "EBM.COS_THRESH", "0.88", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "source",
+      "cfg": "cfgs/cifar10/source.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "tent",
+      "cfg": "cfgs/cifar10/tent.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["OPTIM.BATCH_SIZE", "200"]
+    }
+  ]
+}

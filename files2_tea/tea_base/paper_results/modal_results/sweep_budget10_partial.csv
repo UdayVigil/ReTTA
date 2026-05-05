@@ -1,0 +1,6 @@
+method,mean_accuracy_pct,mce_pct,mce_relative_vs_standard_all,mce_relative_vs_standard_sev5,clean_accuracy,n_corruptions,log
+hf_ws_tta,82.237,36.21,93.932,63.06,89.31,75,paper_results/modal_results/logs/hf_ws_tta_260426-041139.log
+run_cifar10c_suite,82.237,36.21,93.932,63.06,89.31,75,paper_results/modal_results/logs/run_cifar10c_suite_260426-041139.log
+full_hf_ws_tta,78.862,35.01,46.197,40.762,,13,paper_results/modal_results/logs/sweep_budget10_full_hf_ws_tta_260426-055400.log
+full_hf_ws_tta,83.119,24.54,39.305,34.13,,10,paper_results/modal_results/logs/sweep_budget10_full_hf_ws_tta_260426-055403.log
+full_tea,83.683,29.07,38.34,33.646,,15,paper_results/modal_results/logs/sweep_budget10_full_tea_260426-055351.log

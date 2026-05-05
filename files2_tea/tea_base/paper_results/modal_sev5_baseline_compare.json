@@ -1,0 +1,40 @@
+{
+  "comment": "Phase 1 — parallel on Modal: CIFAR-10 clean accuracy + CIFAR-10-C at severity 5 only (15 corruptions), NUM_EX=10000. Methods: Source, BN Norm, TENT, TEA (energy), HF-WS-TTA. For full [5,4,3,2,1] use a different manifest or --mode full later.",
+  "runs": [
+    {
+      "method": "source",
+      "cfg": "cfgs/cifar10/source.yaml",
+      "num_ex": 10000,
+      "severities": [5],
+      "extra_opts": []
+    },
+    {
+      "method": "norm",
+      "cfg": "cfgs/cifar10/norm.yaml",
+      "num_ex": 10000,
+      "severities": [5],
+      "extra_opts": []
+    },
+    {
+      "method": "tent",
+      "cfg": "cfgs/cifar10/tent.yaml",
+      "num_ex": 10000,
+      "severities": [5],
+      "extra_opts": []
+    },
+    {
+      "method": "tea",
+      "cfg": "cfgs/cifar10/energy.yaml",
+      "num_ex": 10000,
+      "severities": [5],
+      "extra_opts": []
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5],
+      "extra_opts": []
+    }
+  ]
+}

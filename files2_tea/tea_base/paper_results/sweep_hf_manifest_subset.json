@@ -1,0 +1,33 @@
+{
+  "comment": "Small HF-WS-TTA sweep for quick validation after burn-in fix. Use with modal_run_cifar10c_suite.py::sweep",
+  "runs": [
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "30", "EBM.SGLD_LR", "0.01", "EBM.PERTUB_BUDGET", "0.5", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "EBM.USE_GATE", "False", "OPTIM.BATCH_SIZE", "200"]
+    },
+    {
+      "method": "hf_ws_tta",
+      "cfg": "cfgs/cifar10/hf_ws_tta.yaml",
+      "num_ex": 10000,
+      "severities": [5, 4, 3, 2, 1],
+      "extra_opts": ["EBM.STEPS", "20", "EBM.DWT_LEVELS", "2", "OPTIM.BATCH_SIZE", "200"]
+    }
+  ]
+}

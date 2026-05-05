@@ -1,0 +1,65 @@
+{
+  "caption": "Table 1 style — values marked from_paper are transcribed from TEA paper table as provided; cite original paper [56] where indicated with * in prose.",
+  "methods": {
+    "Source": {
+      "from_paper": true,
+      "cifar10c": {"clean": 94.77, "sev5_acc": 56.47, "sev5_mce": 100.0, "all_acc": 73.45, "all_mce": 100.0},
+      "cifar100c": {"clean": 81.79, "sev5_acc": 35.39, "sev5_mce": 100.0, "all_acc": 52.12, "all_mce": 100.0},
+      "tin200c": {"clean": 63.19, "sev5_acc": 21.21, "sev5_mce": 100.0, "all_acc": 34.13, "all_mce": 100.0}
+    },
+    "Norm BN [52]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.97, "sev5_acc": 79.56, "sev5_mce": 52.65, "all_acc": 85.63, "all_mce": 60.0},
+      "cifar100c": {"clean": 80.83, "sev5_acc": 60.06, "sev5_mce": 63.54, "all_acc": 68.11, "all_mce": 69.42},
+      "tin200c": {"clean": 45.04, "sev5_acc": 27.74, "sev5_mce": 93.42, "all_acc": 34.27, "all_mce": 100.96}
+    },
+    "DUA* [41]": {
+      "from_paper": true,
+      "cifar10c": {"clean": null, "sev5_acc": 80.1, "sev5_mce": 50.78, "all_acc": null, "all_mce": null},
+      "cifar100c": {"clean": null, "sev5_acc": null, "sev5_mce": null, "all_acc": null, "all_mce": null},
+      "tin200c": {"clean": null, "sev5_acc": null, "sev5_mce": null, "all_acc": null, "all_mce": null}
+    },
+    "Pseudo PL [34]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.75, "sev5_acc": 51.42, "sev5_mce": 106.98, "all_acc": 72.62, "all_mce": 99.37},
+      "cifar100c": {"clean": 80.52, "sev5_acc": 53.4, "sev5_mce": 72.12, "all_acc": 64.53, "all_mce": 75.29},
+      "tin200c": {"clean": 47.84, "sev5_acc": 28.26, "sev5_mce": 91.22, "all_acc": 39.83, "all_mce": 91.67}
+    },
+    "SHOT [36]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.25, "sev5_acc": 74.77, "sev5_mce": 63.19, "all_acc": 82.35, "all_mce": 72.61},
+      "cifar100c": {"clean": 80.52, "sev5_acc": 56.53, "sev5_mce": 68.01, "all_acc": 66.0, "all_mce": 73.28},
+      "tin200c": {"clean": 47.95, "sev5_acc": 29.14, "sev5_mce": 90.16, "all_acc": 40.01, "all_mce": 91.41}
+    },
+    "TENT [60]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.66, "sev5_acc": 81.41, "sev5_mce": 48.13, "all_acc": 86.75, "all_mce": 56.17},
+      "cifar100c": {"clean": 80.14, "sev5_acc": 63.09, "sev5_mce": 59.42, "all_acc": 69.47, "all_mce": 67.8},
+      "tin200c": {"clean": 39.54, "sev5_acc": 26.31, "sev5_mce": 95.52, "all_acc": 32.03, "all_mce": 104.49}
+    },
+    "ETA [45]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.96, "sev5_acc": 79.58, "sev5_mce": 52.64, "all_acc": 85.63, "all_mce": 59.99},
+      "cifar100c": {"clean": 80.65, "sev5_acc": 59.82, "sev5_mce": 64.52, "all_acc": 67.17, "all_mce": 72.4},
+      "tin200c": {"clean": 43.2, "sev5_acc": 27.28, "sev5_mce": 94.12, "all_acc": 33.46, "all_mce": 102.25}
+    },
+    "EATA [45]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.96, "sev5_acc": 79.59, "sev5_mce": 52.62, "all_acc": 85.64, "all_mce": 59.98},
+      "cifar100c": {"clean": 80.68, "sev5_acc": 60.24, "sev5_mce": 63.75, "all_acc": 67.48, "all_mce": 71.66},
+      "tin200c": {"clean": 43.42, "sev5_acc": 27.28, "sev5_mce": 94.09, "all_acc": 33.47, "all_mce": 102.24}
+    },
+    "SAR [46]": {
+      "from_paper": true,
+      "cifar10c": {"clean": 93.97, "sev5_acc": 79.77, "sev5_mce": 51.94, "all_acc": 85.83, "all_mce": 58.97},
+      "cifar100c": {"clean": 80.84, "sev5_acc": 62.95, "sev5_mce": 59.37, "all_acc": 70.01, "all_mce": 65.99},
+      "tin200c": {"clean": 41.58, "sev5_acc": 28.21, "sev5_mce": 92.82, "all_acc": 34.6, "all_mce": 100.47}
+    },
+    "TEA (Energy)": {
+      "from_paper": true,
+      "cifar10c": {"clean": 94.09, "sev5_acc": 83.34, "sev5_mce": 43.69, "all_acc": 87.88, "all_mce": 52.0},
+      "cifar100c": {"clean": 80.88, "sev5_acc": 65.1, "sev5_mce": 56.18, "all_acc": 71.22, "all_mce": 63.74},
+      "tin200c": {"clean": 51.65, "sev5_acc": 31.67, "sev5_mce": 87.99, "all_acc": 39.96, "all_mce": 92.12}
+    }
+  }
+}

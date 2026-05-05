@@ -1,0 +1,12 @@
+method,mean_accuracy_pct,mce_pct,clean_accuracy,n_corruptions,log
+hf_ws_tta_fast,82.0,30.0,0.0095,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_hf_ws_tta_fast_260425-232934.log
+norm,79.967,36.5,0.0095,15,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_norm_260425-222624.log
+norm,82.2,29.0,0.0095,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_norm_260425-225524.log
+source,56.233,75.5,0.00945,15,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_source_260425-222403.log
+source,50.2,71.0,0.009399999999999999,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_source_260425-225454.log
+tea,69.167,36.5,,3,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-223345.log
+tea,82.0,31.0,,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-225654.log
+tea,76.0,24.0,,1,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-231813.log
+tea_fast,82.4,29.0,0.0095,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_fast_260425-232108.log
+tent,79.967,36.5,0.0095,15,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tent_260425-222856.log
+tent,82.2,29.0,0.0095,5,/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tent_260425-225559.log

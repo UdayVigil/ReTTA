@@ -1,0 +1,18 @@
+{
+  "description": "HF-WS-TTA local sweep space v3 - STEPS fixed at TEA value (20), sweep SGLD_LR and PERTUB_BUDGET only.",
+  "hf_grid": {
+    "EBM.SGLD_LR":       [0.1, 0.5, 1.0],
+    "EBM.PERTUB_BUDGET": [0.25, 0.5]
+  },
+  "hf_fixed": {
+    "EBM.STEPS":        20,
+    "EBM.BASE_NOISE":   0.1,
+    "EBM.CONF_THRESH":  0.7,
+    "EBM.COS_THRESH":   0.9,
+    "OPTIM.BATCH_SIZE": 200,
+    "EBM.BURNIN":       64,
+    "EBM.USE_GATE":     "True",
+    "EBM.USE_WAVELET":  "True",
+    "EBM.DWT_LEVELS":   3
+  }
+}

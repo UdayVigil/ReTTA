@@ -1,0 +1,156 @@
+[
+  {
+    "id": "E1_cifar10",
+    "group": "E1_main",
+    "priority": 1,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Main table — CIFAR-10-C all severities vs all baselines",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml",
+    "result_csv": "results/E1_cifar10.csv",
+    "estimated_hours": 1.2
+  },
+  {
+    "id": "E1_cifar100",
+    "group": "E1_main",
+    "priority": 2,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Main table — CIFAR-100-C all severities vs all baselines",
+    "command": "python main.py --cfg cfgs/cifar100/hf_ws_tta.yaml",
+    "result_csv": "results/E1_cifar100.csv",
+    "estimated_hours": 1.2
+  },
+  {
+    "id": "E1_tin",
+    "group": "E1_main",
+    "priority": 3,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Main table — TinyImageNet-C all severities",
+    "command": "python main.py --cfg cfgs/tin/hf_ws_tta.yaml",
+    "result_csv": "results/E1_tin.csv",
+    "estimated_hours": 1.1
+  },
+  {
+    "id": "E2_no_wavelet",
+    "group": "E2_ablation",
+    "priority": 4,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Ablation: no wavelet domain (pixel-space SGLD like TEA)",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml EBM.USE_WAVELET False",
+    "result_csv": "results/E2_no_wavelet.csv",
+    "estimated_hours": 0.3
+  },
+  {
+    "id": "E2_no_lcs",
+    "group": "E2_ablation",
+    "priority": 5,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Ablation: no LCS term (gamma=0, energy-only SGLD)",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml EBM.LCS_WEIGHT 0.0",
+    "result_csv": "results/E2_no_lcs.csv",
+    "estimated_hours": 0.3
+  },
+  {
+    "id": "E2_no_gate",
+    "group": "E2_ablation",
+    "priority": 6,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Ablation: no validity gate (always fire CD update)",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml EBM.USE_GATE False",
+    "result_csv": "results/E2_no_gate.csv",
+    "estimated_hours": 0.3
+  },
+  {
+    "id": "E2_no_burnin",
+    "group": "E2_ablation",
+    "priority": 7,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Ablation: no burn-in (M=0, adapt from first sample)",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml EBM.BURNIN 0",
+    "result_csv": "results/E2_no_burnin.csv",
+    "estimated_hours": 0.3
+  },
+  {
+    "id": "E2_fixed_noise",
+    "group": "E2_ablation",
+    "priority": 8,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Ablation: fixed noise schedule (no confidence gating, Gamma_k=beta constant)",
+    "command": "python main.py --cfg cfgs/cifar10/hf_ws_tta.yaml EBM.FIXED_NOISE True",
+    "result_csv": "results/E2_fixed_noise.csv",
+    "estimated_hours": 0.3
+  },
+  {
+    "id": "E3_sweep_K",
+    "group": "E3_hyperparam",
+    "priority": 9,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Hyperparam sweep: SGLD steps K in [1, 5, 10, 20, 50]",
+    "command": "python sweep.py --cfg cfgs/cifar10/hf_ws_tta.yaml --param EBM.STEPS --values 1 5 10 20 50 --out results/E3_sweep_K.csv",
+    "result_csv": "results/E3_sweep_K.csv",
+    "estimated_hours": 0.6
+  },
+  {
+    "id": "E3_sweep_L",
+    "group": "E3_hyperparam",
+    "priority": 10,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Hyperparam sweep: DWT levels L in [1, 2, 3, 4]",
+    "command": "python sweep.py --cfg cfgs/cifar10/hf_ws_tta.yaml --param EBM.DWT_LEVELS --values 1 2 3 4 --out results/E3_sweep_L.csv",
+    "result_csv": "results/E3_sweep_L.csv",
+    "estimated_hours": 0.4
+  },
+  {
+    "id": "E3_sweep_C0",
+    "group": "E3_hyperparam",
+    "priority": 11,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Hyperparam sweep: confidence threshold C0 in [0.5, 0.6, 0.7, 0.8, 0.9]",
+    "command": "python sweep.py --cfg cfgs/cifar10/hf_ws_tta.yaml --param EBM.CONF_THRESH --values 0.5 0.6 0.7 0.8 0.9 --out results/E3_sweep_C0.csv",
+    "result_csv": "results/E3_sweep_C0.csv",
+    "estimated_hours": 0.4
+  },
+  {
+    "id": "E3_sweep_gamma",
+    "group": "E3_hyperparam",
+    "priority": 12,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Hyperparam sweep: LCS weight gamma in [0.25, 0.5, 1.0, 2.0, 4.0]",
+    "command": "python sweep.py --cfg cfgs/cifar10/hf_ws_tta.yaml --param EBM.LCS_WEIGHT --values 0.25 0.5 1.0 2.0 4.0 --out results/E3_sweep_gamma.csv",
+    "result_csv": "results/E3_sweep_gamma.csv",
+    "estimated_hours": 0.4
+  },
+  {
+    "id": "E5_compute",
+    "group": "E5_compute",
+    "priority": 13,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Compute vs accuracy: vary K, measure wall time per sample",
+    "command": "python sweep.py --cfg cfgs/cifar10/hf_ws_tta.yaml --param EBM.STEPS --values 1 5 10 20 50 --measure_time --out results/E5_compute.csv",
+    "result_csv": "results/E5_compute.csv",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "E6_visualize",
+    "group": "E6_visual",
+    "priority": 14,
+    "status": "pending",
+    "attempts": 0,
+    "description": "Save confabulation grid: x_test vs x_tilde_K for 5 corruption types",
+    "command": "python visualize_confabs.py --cfg cfgs/cifar10/hf_ws_tta.yaml --n_samples 20 --out results/confabulation_grid.png",
+    "result_csv": "results/confabulation_grid.png",
+    "estimated_hours": 0.3
+  }
+]

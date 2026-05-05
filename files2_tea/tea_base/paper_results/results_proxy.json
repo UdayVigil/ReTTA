@@ -1,0 +1,105 @@
+[
+  {
+    "method": "hf_ws_tta_fast",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_hf_ws_tta_fast_260425-232934.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 82.0,
+    "mce_pct": 30.0,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": {
+      "samples_seen": 600,
+      "gate_skips": 0,
+      "skip_rate": 0.0
+    }
+  },
+  {
+    "method": "norm",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_norm_260425-222624.log",
+    "n_corruptions": 15,
+    "mean_accuracy_pct": 79.967,
+    "mce_pct": 36.5,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "norm",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_norm_260425-225524.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 82.2,
+    "mce_pct": 29.0,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "source",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_source_260425-222403.log",
+    "n_corruptions": 15,
+    "mean_accuracy_pct": 56.233,
+    "mce_pct": 75.5,
+    "clean_accuracy": 0.00945,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "source",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_source_260425-225454.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 50.2,
+    "mce_pct": 71.0,
+    "clean_accuracy": 0.009399999999999999,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tea",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-223345.log",
+    "n_corruptions": 3,
+    "mean_accuracy_pct": 69.167,
+    "mce_pct": 36.5,
+    "clean_accuracy": null,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tea",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-225654.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 82.0,
+    "mce_pct": 31.0,
+    "clean_accuracy": null,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tea",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_260425-231813.log",
+    "n_corruptions": 1,
+    "mean_accuracy_pct": 76.0,
+    "mce_pct": 24.0,
+    "clean_accuracy": null,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tea_fast",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tea_fast_260425-232108.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 82.4,
+    "mce_pct": 29.0,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tent",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tent_260425-222856.log",
+    "n_corruptions": 15,
+    "mean_accuracy_pct": 79.967,
+    "mce_pct": 36.5,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": null
+  },
+  {
+    "method": "tent",
+    "log": "/Users/vasu/Downloads/files/tea_base/paper_results/logs/proxy_tent_260425-225559.log",
+    "n_corruptions": 5,
+    "mean_accuracy_pct": 82.2,
+    "mce_pct": 29.0,
+    "clean_accuracy": 0.0095,
+    "hf_stream_stats": null
+  }
+]

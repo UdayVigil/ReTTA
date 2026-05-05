@@ -1,0 +1,6 @@
+dataset,method,paper_mean_accuracy_pct,source
+cifar10c,source,73.45,TEA paper Table1 CIFAR-10(C) Corr sev1-5 Acc
+cifar10c,norm,85.63,TEA paper Table1 Norm BN Corr sev1-5 Acc
+cifar10c,tent,86.75,TEA paper Table1 TENT Corr sev1-5 Acc
+cifar10c,tea,87.88,TEA paper Table1 TEA Corr sev1-5 Acc
+cifar10c,hf_ws_tta,87.88,Same reference column as TEA (paper best energy row)
