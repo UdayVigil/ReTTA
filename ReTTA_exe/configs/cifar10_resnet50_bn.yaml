@@ -1,0 +1,17 @@
+# ReTTA on CIFAR-10-C — ResNet-50 with BatchNorm
+dataset: cifar10
+arch: resnet50_bn
+num_classes: 10
+method: retta
+ckpt: /u/student/2021/cs21resch15002/ReTTA/checkpoints/resnet50_cifar10.pth
+data_root: /u/student/2021/cs21resch15002/ReTTA/ReTTA_exe/datasets
+output_dir: /u/student/2021/cs21resch15002/ReTTA/ReTTA_exe/outputs
+
+optimizer: sgd
+lr: 0.00025
+momentum: 0.9
+batch_size: 64
+steps: 1
+episodic: false
+lambda2: 1.0
+severities: [5, 4, 3, 2, 1]

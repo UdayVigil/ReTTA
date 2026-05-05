@@ -1,0 +1,11 @@
+# ReTTA — Python dependencies
+# Install with: pip install -r requirements.txt
+
+torch>=1.12.0
+torchvision>=0.13.0
+timm>=0.6.0          # for ViT-Base
+numpy>=1.21.0
+Pillow>=9.0.0
+
+# Optional — for RobustBench pretrained models
+# robustbench @ git+https://github.com/RobustBench/robustbench.git

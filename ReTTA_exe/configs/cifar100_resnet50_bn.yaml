@@ -1,0 +1,17 @@
+# ReTTA on CIFAR-100-C — ResNet-50 BN
+dataset: cifar100
+arch: resnet50_bn
+num_classes: 100
+method: retta
+ckpt: /u/student/2021/cs21resch15002/ReTTA/checkpoints/resnet50_cifar100.pth
+data_root: /u/student/2021/cs21resch15002/ReTTA/ReTTA_exe/datasets
+output_dir: /u/student/2021/cs21resch15002/ReTTA/ReTTA_exe/outputs
+
+optimizer: sgd
+lr: 0.00025
+momentum: 0.9
+batch_size: 64
+steps: 1
+episodic: false
+lambda2: 1.0
+severities: [5, 4, 3, 2, 1]

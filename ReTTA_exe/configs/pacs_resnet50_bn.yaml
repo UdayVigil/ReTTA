@@ -1,0 +1,14 @@
+# ReTTA on PACS — ResNet-50 BN (domain generalization)
+dataset: pacs
+arch: resnet50_bn
+num_classes: 7
+method: retta
+norm_types: [bn]
+optimizer: sgd
+lr: 0.00025
+momentum: 0.9
+batch_size: 64
+steps: 1
+episodic: false
+lambda2: 1.0
+source_domain: photo

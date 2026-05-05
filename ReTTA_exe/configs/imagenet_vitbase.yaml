@@ -1,0 +1,18 @@
+# ReTTA on ImageNet-C — ViT-Base with LayerNorm
+# python main.py --dataset imagenet --arch vitbase --method retta --pretrained --lr 0.001
+
+dataset: imagenet
+arch: vitbase
+num_classes: 1000
+method: retta
+norm_types: [ln]
+
+optimizer: sgd
+lr: 0.001
+momentum: 0.9
+
+batch_size: 64
+steps: 1
+episodic: false
+lambda2: 1.0
+severities: [5]
